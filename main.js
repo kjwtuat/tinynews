@@ -7,7 +7,7 @@ const newsContainer = document.getElementById('news-container');
 async function init() {
   try {
     // 1. 저장된 날짜 목록(index.json) 불러오기
-    const res = await fetch('/data/index.json');
+    const res = await fetch(`${import.meta.env.BASE_URL}data/index.json`);
     if (!res.ok) throw new Error('데이터를 불러올 수 없습니다.');
     const dates = await res.json();
     
@@ -58,7 +58,7 @@ async function loadNewsForDate(dateString) {
     newsContainer.innerHTML = '<p style="color: var(--text-tertiary);">뉴스를 불러오는 중입니다...</p>';
     
     // 특정 날짜의 JSON 데이터 패치
-    const res = await fetch(`/data/${dateString}.json`);
+    const res = await fetch(`${import.meta.env.BASE_URL}data/${dateString}.json`);
     if (!res.ok) throw new Error('뉴스를 찾을 수 없습니다.');
     const newsItems = await res.json();
     
